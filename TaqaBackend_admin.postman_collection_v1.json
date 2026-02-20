@@ -1,0 +1,158 @@
+{
+  "info": {
+    "_postman_id": "taqa-backend-collection-full-001",
+    "name": "TaqaBackend Full API Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health & Status",
+      "item": [
+        { "name": "Healthcheck", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/healthcheck", "host": ["{{baseUrl}}"], "path": ["healthcheck"] } } },
+        { "name": "Database Status", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/getDBStatus", "host": ["{{baseUrl}}"], "path": ["getDBStatus"] } } },
+        { "name": "Redis Status", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/getRedisStatus", "host": ["{{baseUrl}}"], "path": ["getRedisStatus"] } } },
+        { "name": "LDAP Status", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/getLdapStatus", "host": ["{{baseUrl}}"], "path": ["getLdapStatus"] } } }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        { "name": "Login (LDAP)", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": { "mode": "raw", "raw": "{\n  \"USER_NAME\": \"testuser\",\n  \"PASSWORD\": \"testpass\"\n}" }, "url": { "raw": "{{baseUrl}}/api/v1/auth/Login", "host": ["{{baseUrl}}"], "path": ["api", "v1", "auth", "Login"] } } }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        { "name": "Get Users", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/v1/user", "host": ["{{baseUrl}}"], "path": ["api", "v1", "user"] } } },
+        { "name": "Get LDAP Users", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/v1/LDAPusers", "host": ["{{baseUrl}}"], "path": ["api", "v1", "LDAPusers"] } } }
+      ]
+    },
+    {
+      "name": "Roles",
+      "item": [
+        { "name": "Get All Roles", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/v1/roles/Roles", "host": ["{{baseUrl}}"], "path": ["api", "v1", "roles", "Roles"] } } },
+        { "name": "Add Role", "request": { "method": "POST", "url": { "raw": "{{baseUrl}}/api/v1/roles/Roles", "host": ["{{baseUrl}}"], "path": ["api", "v1", "roles", "Roles"] } } },
+        { "name": "Update Role", "request": { "method": "PUT", "url": { "raw": "{{baseUrl}}/api/v1/roles/Roles", "host": ["{{baseUrl}}"], "path": ["api", "v1", "roles", "Roles"] } } },
+        { "name": "Delete Role", "request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/api/v1/roles/Roles", "host": ["{{baseUrl}}"], "path": ["api", "v1", "roles", "Roles"] } } },
+        { "name": "Assign Roles", "request": { "method": "PUT", "url": { "raw": "{{baseUrl}}/api/v1/roles/AssignRoles", "host": ["{{baseUrl}}"], "path": ["api", "v1", "roles", "AssignRoles"] } } }
+      ]
+    },
+    {
+      "name": "Permission Management",
+      "item": [
+        { "name": "Get Menu", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/v1/permissionmanagement/menu/Menu", "host": ["{{baseUrl}}"], "path": ["api", "v1", "permissionmanagement", "menu", "Menu"] } } },
+        { "name": "Add Menu", "request": { "method": "POST", "url": { "raw": "{{baseUrl}}/api/v1/permissionmanagement/menu/Menu", "host": ["{{baseUrl}}"], "path": ["api", "v1", "permissionmanagement", "menu", "Menu"] } } },
+        { "name": "Update Menu", "request": { "method": "PUT", "url": { "raw": "{{baseUrl}}/api/v1/permissionmanagement/menu/Menu", "host": ["{{baseUrl}}"], "path": ["api", "v1", "permissionmanagement", "menu", "Menu"] } } },
+        { "name": "Get Menu Modules", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/v1/permissionmanagement/menu/MenuModules", "host": ["{{baseUrl}}"], "path": ["api", "v1", "permissionmanagement", "menu", "MenuModules"] } } },
+        { "name": "Get Features", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/v1/permissionmanagement/feature/Feature", "host": ["{{baseUrl}}"], "path": ["api", "v1", "permissionmanagement", "feature", "Feature"] } } },
+        { "name": "Add Feature To Module", "request": { "method": "POST", "url": { "raw": "{{baseUrl}}/api/v1/permissionmanagement/feature/Feature", "host": ["{{baseUrl}}"], "path": ["api", "v1", "permissionmanagement", "feature", "Feature"] } } },
+        { "name": "Add Module", "request": { "method": "POST", "url": { "raw": "{{baseUrl}}/api/v1/permissionmanagement/module/Module", "host": ["{{baseUrl}}"], "path": ["api", "v1", "permissionmanagement", "module", "Module"] } } },
+        { "name": "Update Module", "request": { "method": "PUT", "url": { "raw": "{{baseUrl}}/api/v1/permissionmanagement/module/Module", "host": ["{{baseUrl}}"], "path": ["api", "v1", "permissionmanagement", "module", "Module"] } } }
+      ]
+    },
+    {
+      "name": "Interface Master",
+      "item": [
+        { "name": "Get All Interfaces", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/v1/interfacemaster/InterfaceMaster", "host": ["{{baseUrl}}"], "path": ["api", "v1", "interfacemaster", "InterfaceMaster"] } } },
+        { "name": "Update Interface", "request": { "method": "PUT", "url": { "raw": "{{baseUrl}}/api/v1/interfacemaster/InterfaceMaster", "host": ["{{baseUrl}}"], "path": ["api", "v1", "interfacemaster", "InterfaceMaster"] } } },
+        { "name": "Delete Interface", "request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/api/v1/interfacemaster/InterfaceMaster", "host": ["{{baseUrl}}"], "path": ["api", "v1", "interfacemaster", "InterfaceMaster"] } } }
+      ]
+    },
+    {
+      "name": "Exception Master",
+      "item": [
+        { "name": "Get All Exceptions", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/v1/exceptionmaster/ExceptionMaster", "host": ["{{baseUrl}}"], "path": ["api", "v1", "exceptionmaster", "ExceptionMaster"] } } },
+        { "name": "Delete Exception", "request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/api/v1/exceptionmaster/ExceptionMaster", "host": ["{{baseUrl}}"], "path": ["api", "v1", "exceptionmaster", "ExceptionMaster"] } } }
+      ]
+    },
+    {
+      "name": "App Configurations",
+      "item": [
+        { "name": "Get App Configurations", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/v1/appconfig/AppConfiguration", "host": ["{{baseUrl}}"], "path": ["api", "v1", "appconfig", "AppConfiguration"] } } },
+        { "name": "Delete App Configuration", "request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/api/v1/appconfig/AppConfiguration", "host": ["{{baseUrl}}"], "path": ["api", "v1", "appconfig", "AppConfiguration"] } } }
+      ]
+    },
+    {
+      "name": "Document Master",
+      "item": [
+        { "name": "Get All Documents", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/v1/documentmaster/DocumentMaster", "host": ["{{baseUrl}}"], "path": ["api", "v1", "documentmaster", "DocumentMaster"] } } },
+        { "name": "Delete Document", "request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/api/v1/documentmaster/DocumentMaster", "host": ["{{baseUrl}}"], "path": ["api", "v1", "documentmaster", "DocumentMaster"] } } }
+      ]
+    },
+    {
+      "name": "Business Message",
+      "item": [
+        { "name": "Get All Business Messages", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/v1/businessmessage/BusinessMessage", "host": ["{{baseUrl}}"], "path": ["api", "v1", "businessmessage", "BusinessMessage"] } } },
+        { "name": "Delete Business Message", "request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/api/v1/businessmessage/BusinessMessage", "host": ["{{baseUrl}}"], "path": ["api", "v1", "businessmessage", "BusinessMessage"] } } }
+      ]
+    },
+    {
+      "name": "Dynamic Form",
+      "item": [
+        { "name": "Get All Dynamic Forms", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/v1/dynamicform/DynamicForm", "host": ["{{baseUrl}}"], "path": ["api", "v1", "dynamicform", "DynamicForm"] } } }
+      ]
+    },
+    {
+      "name": "Dropdown Master",
+      "item": [
+        { "name": "Get All Dropdowns", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/v1/dropdownmaster/DropdownMaster", "host": ["{{baseUrl}}"], "path": ["api", "v1", "dropdownmaster", "DropdownMaster"] } } }
+      ]
+    },
+    {
+      "name": "Dropdown Mappings",
+      "item": [
+        { "name": "Get Dropdown Mapping", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/v1/dropdownmapping/DropdownMapping", "host": ["{{baseUrl}}"], "path": ["api", "v1", "dropdownmapping", "DropdownMapping"] } } }
+      ]
+    },
+    {
+      "name": "UI Label",
+      "item": [
+        { "name": "Get All UI Labels", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/v1/uilabel/UILabel", "host": ["{{baseUrl}}"], "path": ["api", "v1", "uilabel", "UILabel"] } } },
+        { "name": "Delete UI Label", "request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/api/v1/uilabel/UILabel", "host": ["{{baseUrl}}"], "path": ["api", "v1", "uilabel", "UILabel"] } } }
+      ]
+    },
+    {
+      "name": "Exception Notification",
+      "item": [
+        { "name": "Get All Exception Notifications", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/v1/exceptionnotification/ExceptionNotification", "host": ["{{baseUrl}}"], "path": ["api", "v1", "exceptionnotification", "ExceptionNotification"] } } },
+        { "name": "Delete Exception Notification", "request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/api/v1/exceptionnotification/ExceptionNotification", "host": ["{{baseUrl}}"], "path": ["api", "v1", "exceptionnotification", "ExceptionNotification"] } } }
+      ]
+    },
+    {
+      "name": "Email Notifications",
+      "item": [
+        { "name": "Get All Email Notifications", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/v1/emailnotifications/EmailNotifications", "host": ["{{baseUrl}}"], "path": ["api", "v1", "emailnotifications", "EmailNotifications"] } } },
+        { "name": "Delete Email Notification", "request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/api/v1/emailnotifications/EmailNotifications", "host": ["{{baseUrl}}"], "path": ["api", "v1", "emailnotifications", "EmailNotifications"] } } }
+      ]
+    },
+    {
+      "name": "Attachment",
+      "item": [
+        { "name": "Add Attachment", "request": { "method": "POST", "url": { "raw": "{{baseUrl}}/api/v1/attachment/Attachment", "host": ["{{baseUrl}}"], "path": ["api", "v1", "attachment", "Attachment"] } } }
+      ]
+    },
+    {
+      "name": "Attachment Master",
+      "item": [
+        { "name": "Get All Attachment Master", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/v1/attachmentmaster/AttachmentMaster", "host": ["{{baseUrl}}"], "path": ["api", "v1", "attachmentmaster", "AttachmentMaster"] } } }
+      ]
+    },
+    {
+      "name": "Audit Management",
+      "item": [
+        { "name": "Get All Audit Logs", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/v1/auditmanagement/AuditManagement", "host": ["{{baseUrl}}"], "path": ["api", "v1", "auditmanagement", "AuditManagement"] } } }
+      ]
+    },
+    {
+      "name": "Operation",
+      "item": [
+        { "name": "Get All Operations", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/v1/operation/Operations", "host": ["{{baseUrl}}"], "path": ["api", "v1", "operation", "Operations"] } } },
+        { "name": "Get Log Level", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/v1/operation/LogLevel", "host": ["{{baseUrl}}"], "path": ["api", "v1", "operation", "LogLevel"] } } },
+        { "name": "Get Particular Operation", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/v1/operation/Operation", "host": ["{{baseUrl}}"], "path": ["api", "v1", "operation", "Operation"] } } }
+      ]
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8000" }
+  ]
+} 
